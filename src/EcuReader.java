@@ -17,7 +17,7 @@ public class EcuReader {
 
         byte[] response = new byte[8];//more than enough room
         int length;
-        length = connector.readBytes(response);
+        length = connector.readBytes(response, response.length, 0);
         if(length<4||response[0] !=0x67||response[1] != 0x01){
             System.out.println("you fucker it dont work");
             printHex(response, length);
@@ -50,13 +50,12 @@ public class EcuReader {
         }
 
         byte[] response = new byte[64];
-        int actualBytes;
-        actualBytes = connector.readBytes(response);
+        int actualBytes = connector.readBytes(response, response.length, 0);
 
         System.out.print("ECU Response: ");
-        printHex(response, actualBytes); // print reply from ecu
+        printHex(response, actualBytes); //print reply from ecu
 
-        // Validate response from ECU: typically starts with 0x02 0x6A 0x68 0x50 or 0x81
+
         if (actualBytes >= 4 &&
                 response[0] == 0x02 && // Length
                 response[1] == 0x6A && // From ECU
